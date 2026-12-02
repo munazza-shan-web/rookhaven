@@ -1,11 +1,19 @@
+<<<<<<< HEAD
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#15111f"><meta name="description" content="Play chess against the computer or a friend, and solve quick tactics in Rookhaven."><title>Play chess · Rookhaven</title><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"></head>
+=======
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#15111f"><meta name="description" content="Play chess against the computer or a friend, and solve quick tactics in Rookhaven."><title>Play chess · Rookhaven</title><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script></head>
+>>>>>>> f4dca18a5f3e6244eec115bcf5def6daa23b1b57
 <body><header><div class="wrap mast"><a class="brand" href="#play"><img src="icon.svg" alt="">Rookhaven</a><nav aria-label="Game"><a href="#play">Play</a><a href="#tactics">Tactics Lab</a></nav></div></header>
 <main class="wrap">
 <div id="game-area">
 <section id="play"><h1>Play chess.</h1><p class="lede">A quiet place for your next move.</p></section>
 <section id="tactics" hidden><h1>Tactics Lab.</h1><p class="lede">Find checkmate in a single move.</p></section>
 <div class="game-grid">
+<<<<<<< HEAD
 <div class="board-area"><div class="player"><span class="avatar dark" aria-hidden="true">♞</span><div><strong id="top-name">Computer</strong><small id="top-side">Black pieces</small></div><span id="top-turn" class="turn" hidden>To move</span></div><div id="board" aria-label="Chessboard"></div><p id="startup-status" role="status">Loading chessboard…</p><div class="player"><span class="avatar light" aria-hidden="true">♟</span><div><strong id="bottom-name">You</strong><small id="bottom-side">White pieces</small></div><span id="bottom-turn" class="turn">To move</span></div></div>
+=======
+<div class="board-area"><div class="player"><span class="avatar dark" aria-hidden="true">♞</span><div><strong id="top-name">Computer</strong><small id="top-side">Black pieces</small></div><span id="top-turn" class="turn" hidden>To move</span></div><div id="board" aria-label="Chessboard"></div><div class="player"><span class="avatar light" aria-hidden="true">♟</span><div><strong id="bottom-name">You</strong><small id="bottom-side">White pieces</small></div><span id="bottom-turn" class="turn">To move</span></div></div>
+>>>>>>> f4dca18a5f3e6244eec115bcf5def6daa23b1b57
 <aside class="controls">
 <div class="panel" id="match-panel"><h2>Match setup</h2><div class="seg" aria-label="Opponent"><button id="computer" aria-pressed="true">Computer</button><button id="friend" aria-pressed="false">Pass &amp; play</button></div><label id="level-label" for="level">Difficulty</label><select id="level"><option value="1">Casual</option><option value="2" selected>Club</option><option value="3">Challenge</option></select><button class="primary full" id="new-game">New game</button></div>
 <div class="panel" id="puzzle-panel" hidden><h2 id="puzzle-title"></h2><label for="puzzle-select">Choose a position</label><select id="puzzle-select"></select><p id="puzzle-progress"></p><button class="primary full" id="next-puzzle">Next puzzle</button></div>
@@ -17,6 +25,7 @@
 </main>
 <footer><div class="wrap mast"><a class="brand" href="#play"><img src="icon.svg" alt="">Rookhaven</a><nav aria-label="Information"><a href="#terms">Terms &amp; Conditions</a><a href="#privacy">Privacy Policy</a><a href="#contact">Contact Us</a></nav></div></footer>
 <dialog id="promotion"><h2>Promote pawn</h2><form method="dialog" class="actions"><button class="subtle" value="q">Queen</button><button class="subtle" value="r">Rook</button><button class="subtle" value="b">Bishop</button><button class="subtle" value="n">Knight</button><button class="subtle" value="">Cancel</button></form></dialog>
+<<<<<<< HEAD
 <script>
 (function () {
   var status = document.getElementById('startup-status');
@@ -37,4 +46,6 @@
   document.head.appendChild(script);
 }());
 </script>
+=======
+>>>>>>> f4dca18a5f3e6244eec115bcf5def6daa23b1b57
 </body></html>
