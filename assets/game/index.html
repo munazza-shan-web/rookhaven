@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#15111f"><meta name="description" content="Play chess against the computer or a friend, and solve quick tactics in Rookhaven."><title>Play chess · Rookhaven</title><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="wrap mast"><a class="brand" href="#play"><img src="icon.svg" alt="">Rookhaven</a><nav aria-label="Game"><a href="#play">Play</a><a href="#tactics">Tactics Lab</a></nav></div></header>
+<main class="wrap">
+<div id="game-area">
+<section id="play"><h1>Play chess.</h1><p class="lede">A quiet place for your next move.</p></section>
+<section id="tactics" hidden><h1>Tactics Lab.</h1><p class="lede">Find checkmate in a single move.</p></section>
+<div class="game-grid">
+<div class="board-area"><div class="player"><span class="avatar dark" aria-hidden="true">♞</span><div><strong id="top-name">Computer</strong><small id="top-side">Black pieces</small></div><span id="top-turn" class="turn" hidden>To move</span></div><div id="board" aria-label="Chessboard"></div><p id="startup-status" role="status">Loading chessboard…</p><div class="player"><span class="avatar light" aria-hidden="true">♟</span><div><strong id="bottom-name">You</strong><small id="bottom-side">White pieces</small></div><span id="bottom-turn" class="turn">To move</span></div></div>
+<aside class="controls">
+<div class="panel" id="match-panel"><h2>Match setup</h2><div class="seg" aria-label="Opponent"><button id="computer" aria-pressed="true">Computer</button><button id="friend" aria-pressed="false">Pass &amp; play</button></div><label id="level-label" for="level">Difficulty</label><select id="level"><option value="1">Casual</option><option value="2" selected>Club</option><option value="3">Challenge</option></select><button class="primary full" id="new-game">New game</button></div>
+<div class="panel" id="puzzle-panel" hidden><h2 id="puzzle-title"></h2><label for="puzzle-select">Choose a position</label><select id="puzzle-select"></select><p id="puzzle-progress"></p><button class="primary full" id="next-puzzle">Next puzzle</button></div>
+<div class="panel position"><div class="panel-head"><h2>Position</h2><button class="subtle" id="flip">Flip board</button></div><p id="status" role="status" aria-live="polite"></p><div class="actions"><button class="subtle" id="undo">Undo</button><button class="subtle" id="hint">Hint</button></div><details id="move-panel" open><summary>Move history</summary><ol id="moves"></ol></details></div>
+</aside></div></div>
+<section id="terms" class="document" hidden><h1>Terms &amp; Conditions.</h1><h2>Using Rookhaven</h2><p>Rookhaven offers chess matches against a computer or a second player on the same device, plus practice positions. Use the service lawfully.</p><h2>Availability and progress</h2><p>The game and puzzles are provided as available. Features may change. Your game and puzzle progress are stored in your browser. Clearing browser data removes that progress. Your statutory rights apply.</p><h2>Third-party software</h2><p>Rookhaven uses the chess.js rules engine under the <a href="chess-license.txt">BSD 2-Clause license</a>.</p><p>For questions, see <a href="#contact">Contact Us</a>.</p></section>
+<section id="privacy" class="document" hidden><h1>Privacy Policy.</h1><h2>Game data</h2><p>Rookhaven stores your match moves, preferences and solved puzzles in this browser. The game does not send this data to a server. Use the button below to remove saved progress and reset the game on this device.</p><button class="subtle" id="clear">Clear saved progress</button><p id="clear-status" role="status"></p><h2>Hosting</h2><p>The hosting provider may process connection data such as IP addresses to deliver and protect the site and may require sign-in for a private release. Rookhaven includes no advertising or analytics scripts.</p><h2>Contact drafts</h2><p>Messages stay in the form until copied or opened in an email app. Any email you send is handled by your provider and the recipient.</p></section>
+<section id="contact" class="document" hidden><h1>Contact Us.</h1><p>Send a puzzle idea, a question, or feedback on the game.</p><p id="contact-info"></p><form id="contact-form"><label for="subject">Subject</label><input id="subject" required maxlength="120"><label for="message">Message</label><textarea id="message" required maxlength="3000" rows="5"></textarea><div class="actions"><button type="button" class="subtle" id="copy">Copy message</button><button class="primary" id="email" hidden>Open email draft</button></div><p id="contact-status" role="status"></p></form></section>
+</main>
+<footer><div class="wrap mast"><a class="brand" href="#play"><img src="icon.svg" alt="">Rookhaven</a><nav aria-label="Information"><a href="#terms">Terms &amp; Conditions</a><a href="#privacy">Privacy Policy</a><a href="#contact">Contact Us</a></nav></div></footer>
+<dialog id="promotion"><h2>Promote pawn</h2><form method="dialog" class="actions"><button class="subtle" value="q">Queen</button><button class="subtle" value="r">Rook</button><button class="subtle" value="b">Bishop</button><button class="subtle" value="n">Knight</button><button class="subtle" value="">Cancel</button></form></dialog>
+<script>
+(function () {
+  var status = document.getElementById('startup-status');
+  var script = document.createElement('script');
+  function showError() {
+    if (status.hidden) return;
+    status.textContent = 'The chessboard could not start. Close and reopen Rookhaven.';
+    if (window.RookhavenAndroid) window.RookhavenAndroid.startupFailed();
+  }
+  if (!('noModule' in script)) {
+    showError();
+    return;
+  }
+  script.type = 'module';
+  script.src = 'app.js';
+  script.onerror = showError;
+  window.addEventListener('error', showError);
+  document.head.appendChild(script);
+}());
+</script>
+</body></html>
